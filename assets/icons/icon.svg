@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e1a34"/>
+      <stop offset="0.55" stop-color="#2d4062"/>
+      <stop offset="0.86" stop-color="#b47e86"/>
+      <stop offset="1" stop-color="#efb38f"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe5bb" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#ffc891" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffb27c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paperA" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="0.55" stop-color="#f7e5cf"/>
+      <stop offset="1" stop-color="#e5c8ab"/>
+    </linearGradient>
+    <linearGradient id="paperB" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#f2d9bc"/>
+      <stop offset="1" stop-color="#cfa98b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="186" cy="366" r="205" fill="url(#sun)"/>
+  <circle cx="186" cy="366" r="62" fill="#ffdcae" opacity="0.92"/>
+  <path d="M36 438 C 118 410, 204 424, 286 404 S 434 372, 500 392" fill="none" stroke="#ffd9b5" stroke-opacity="0.2" stroke-width="2"/>
+  <path d="M28 466 C 128 446, 208 456, 300 438 S 448 410, 502 424" fill="none" stroke="#ffd9b5" stroke-opacity="0.12" stroke-width="1.5"/>
+  <g transform="translate(256 256) scale(0.9) translate(-256 -256)">
+    <path d="M436 92 L310 438 L232 294 L72 222 Z" fill="#081023" opacity="0.34" transform="translate(10 16)"/>
+    <path d="M436 92 L232 294 L72 222 Z" fill="url(#paperA)"/>
+    <path d="M436 92 L310 438 L232 294 Z" fill="url(#paperB)"/>
+    <path d="M436 92 L232 294" stroke="#a57e6a" stroke-opacity="0.55" stroke-width="2.6" fill="none"/>
+    <path d="M436 92 L72 222" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2" fill="none"/>
+    <path d="M310 438 L232 294 L72 222" fill="none" stroke="#6d5046" stroke-opacity="0.22" stroke-width="2"/>
+  </g>
+</svg>

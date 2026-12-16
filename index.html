@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Voo de Papel — teste do vento</title>
+  <meta name="description" content="Um pequeno teste de sensação: incline o celular e guie um avião de papel entre as pedras.">
+  <meta name="theme-color" content="#111b30">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Voo de Papel">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="preload" href="./assets/fonts/cormorant-garamond-300-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app" id="app" data-screen="intro">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="hud" id="hud" hidden>
+      <div class="hud__time" aria-label="Tempo de voo">
+        <span class="hud__dot" aria-hidden="true"></span>
+        <span id="hud-time">00:00</span>
+      </div>
+      <button class="icon-btn" id="btn-pause" type="button" aria-label="Pausar o voo">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <section class="screen screen--intro" id="screen-intro" aria-labelledby="game-title">
+      <div class="intro__top">
+        <p class="eyebrow">protótipo 01 <span class="eyebrow__sep" aria-hidden="true"></span> o teste do vento</p>
+        <h1 class="title" id="game-title"><span class="title__small">Voo de</span><em>Papel</em></h1>
+      </div>
+      <div class="intro__bottom">
+        <p class="poem">Incline o celular para os lados.<br>Leve o avião entre as pedras.</p>
+        <p class="microcopy">É só isso. Se o papel amassar, é só abrir as asas de novo.</p>
+        <button class="btn btn--primary" id="btn-start" type="button">
+          <span>Começar o voo</span>
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="intro__meta" aria-hidden="true">
+          <span>≈ 1 minuto</span><i></i><span>na vertical</span><i></i><span>som suave</span>
+        </div>
+        <div class="intro__links">
+          <button class="text-btn" id="btn-intro-settings" type="button">Ajustes</button>
+          <span class="dot" aria-hidden="true">·</span>
+          <button class="text-btn" id="btn-install" type="button" hidden>Instalar na tela inicial</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen--prepare" id="screen-prepare" aria-labelledby="prepare-title" hidden>
+      <div class="prepare__inner">
+        <p class="eyebrow" id="prepare-eyebrow">antes de soltar</p>
+        <h2 class="h2 h2--serif" id="prepare-title">Encontre uma posição confortável.</h2>
+        <p class="body-copy" id="prepare-text">Segure o celular como pretende voar. Vou aprender o seu ponto de equilíbrio.</p>
+        <div class="countdown-wrap" aria-hidden="true">
+          <svg class="countdown-ring" viewBox="0 0 160 160">
+            <circle class="countdown-ring__track" cx="80" cy="80" r="68"></circle>
+            <circle class="countdown-ring__value" id="countdown-ring" cx="80" cy="80" r="68"></circle>
+          </svg>
+          <span class="countdown" id="countdown">3</span>
+        </div>
+        <p class="tiny" id="prepare-hint">o vento está ouvindo</p>
+        <button class="text-btn text-btn--quiet" id="btn-prepare-cancel" type="button">Voltar</button>
+      </div>
+    </section>
+
+    <section class="screen screen--pause" id="screen-pause" aria-labelledby="pause-title" hidden>
+      <div class="sheet">
+        <p class="eyebrow">calmaria</p>
+        <h2 class="h2 h2--serif" id="pause-title">Um instante ao abrigo do vento.</h2>
+        <p class="body-copy">O avião espera. Você também pode.</p>
+        <div class="sheet__actions">
+          <button class="btn btn--primary" id="btn-resume" type="button">
+            <span>Continuar voo</span>
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn btn--ghost" id="btn-recalibrate" type="button">Recalibrar o neutro</button>
+          <button class="btn btn--ghost" id="btn-pause-settings" type="button">Ajustes do voo</button>
+        </div>
+        <button class="text-btn text-btn--quiet" id="btn-quit" type="button">Voltar ao início</button>
+      </div>
+    </section>
+
+    <section class="screen screen--settings" id="screen-settings" aria-labelledby="settings-title" hidden>
+      <div class="sheet sheet--settings">
+        <p class="eyebrow">ajustes do voo</p>
+        <h2 class="h2 h2--serif" id="settings-title">O jeito de voar.</h2>
+
+        <div class="setting">
+          <span class="setting__label" id="mode-label">Como guiar</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="mode-label" id="mode-group">
+            <button class="segmented__opt" id="mode-tilt" type="button" role="radio" aria-checked="true" data-mode="tilt">Inclinar</button>
+            <button class="segmented__opt" id="mode-touch" type="button" role="radio" aria-checked="false" data-mode="touch">Toque</button>
+          </div>
+          <p class="setting__note" id="control-note"></p>
+        </div>
+
+        <div class="setting" id="sens-setting">
+          <div class="setting__head">
+            <label class="setting__label" for="sens">Sensibilidade</label>
+            <span class="setting__value" id="sens-label">Equilibrada</span>
+          </div>
+          <input type="range" id="sens" min="0" max="2" step="1" value="1">
+          <div class="range-legend"><span>Suave</span><span>Ágil</span></div>
+        </div>
+
+        <div class="setting-row">
+          <label class="setting__label" for="chk-invert">Inverter os lados</label>
+          <input class="switch" id="chk-invert" type="checkbox">
+        </div>
+        <div class="setting-row">
+          <label class="setting__label" for="chk-sound">Som do vento</label>
+          <input class="switch" id="chk-sound" type="checkbox" checked>
+        </div>
+
+        <details class="diag" id="diag-details">
+          <summary>Diagnóstico do sensor</summary>
+          <pre id="diag-text">—</pre>
+        </details>
+
+        <button class="btn btn--primary" id="btn-settings-done" type="button">
+          <span>Pronto</span>
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen screen--crash" id="screen-crash" aria-labelledby="crash-title" hidden>
+      <div class="sheet sheet--crash">
+        <p class="eyebrow">um pequeno pouso</p>
+        <h2 class="h2 h2--serif" id="crash-title">O papel amassou.</h2>
+        <p class="body-copy" id="crash-line">Não faz mal. As asas aprendem rápido.</p>
+        <div class="stats" aria-label="Resumo do voo">
+          <div class="stat">
+            <span class="stat__num" id="stat-time">00:00</span>
+            <span class="stat__label">no ar</span>
+          </div>
+          <span class="stats__rule" aria-hidden="true"></span>
+          <div class="stat">
+            <span class="stat__num" id="stat-passed">0</span>
+            <span class="stat__label" id="stat-passed-label">pedras para trás</span>
+          </div>
+        </div>
+        <div class="sheet__actions">
+          <button class="btn btn--primary" id="btn-retry" type="button">
+            <span>Abrir as asas de novo</span>
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn btn--ghost" id="btn-crash-settings" type="button">Ajustes do voo</button>
+        </div>
+        <button class="text-btn text-btn--quiet" id="btn-crash-home" type="button">Voltar ao início</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="announcer" aria-live="polite"></div>
+
+    <div class="rotate-hint" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="9" width="18" height="30" rx="4"/><path d="M6 24a18 18 0 0 1 5-12.7M6 24l-2.8-3.2M6 24l3.5-2.5M42 24a18 18 0 0 1-5 12.7M42 24l2.8 3.2M42 24l-3.5 2.5"/></svg>
+      <p>Gire o celular para a vertical.</p>
+    </div>
+  </div>
+
+  <noscript>Este teste precisa de JavaScript para voar. Ative-o e recarregue a página.</noscript>
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
